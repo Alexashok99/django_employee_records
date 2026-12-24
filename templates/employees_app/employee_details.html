@@ -14,7 +14,11 @@
         .active { background: #198754; }
         .inactive { background: #dc3545; }
         .profile-top { text-align: center; padding: 24px 20px 16px; border-bottom: 1px solid #eee; }
-        .avatar { width: 60px; height: 60px; background: #e7f1ff; color: #0d6efd; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        
+        /* Avatar aur Image dono ke liye styling */
+        .avatar { width: 80px; height: 80px; background: #e7f1ff; color: #0d6efd; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; margin-bottom: 10px; overflow: hidden; }
+        .avatar-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 2px solid #e7f1ff; }
+        
         .profile-top h3 { margin: 0 0 4px; font-size: 20px; }
         .profile-top p { margin: 0; color: #666; font-size: 14px; }
         .info-list { list-style: none; padding: 0 20px; margin: 0; }
@@ -30,51 +34,54 @@
     </style>
 </head>
 <body>
+    <div class="card">
+        <div class="header">
+            <h2>Employee Profile</h2>
+            {% if employees.is_active %}
+                <span class="badge active">Active</span>
+            {% else %}
+                <span class="badge inactive">Inactive</span>
+            {% endif %}
+        </div>
 
-<div class="card">
-    <div class="header">
-        <h2>Employee Profile</h2>
-        {% if employees.is_active %}
-            <span class="badge active">Active</span>
-        {% else %}
-            <span class="badge inactive">Inactive</span>
-        {% endif %}
+        <div class="profile-top">
+            {% if employees.image %}
+                <img src="{{ employees.image.url }}" alt="{{ employees.first_name }} {{ employees.last_name }}" class="avatar-img">
+            {% else %}
+                <div class="avatar">{{ employees.first_name|first|upper }}{{ employees.last_name|first|upper }}</div>
+            {% endif %}
+            
+            <h3>{{ employees.first_name }} {{ employees.last_name }}</h3>
+            <p>{{ employees.designation|default:"No Designation" }}</p>
+        </div>
+
+        <ul class="info-list">
+            <li>
+                <span class="label">Email</span>
+                <span class="val">{{ employees.email }}</span>
+            </li>
+            <li>
+                <span class="label">Department</span>
+                <span class="val">{{ employees.department|default:"Not Assigned" }}</span>
+            </li>
+            <li>
+                <span class="label">Manager</span>
+                <span class="val">{{ employees.manager|default:"No Manager" }}</span>
+            </li>
+            <li>
+                <span class="label">Joining Date</span>
+                <span class="val">{{ employees.joining_date|date:"d M, Y" }}</span>
+            </li>
+            <li>
+                <span class="label">Salary</span>
+                <span class="salary">₹{{ employees.salary }}</span>
+            </li>
+        </ul>
+
+        <div class="footer">
+            <a href="javascript:history.back()" class="btn btn-back">← Back</a>
+            <a href="#" class="btn btn-edit">Edit</a>
+        </div>
     </div>
-
-    <div class="profile-top">
-        <div class="avatar">{{ employees.first_name|first }}{{ employees.last_name|first }}</div>
-        <h3>{{ employees.first_name }} {{ employees.last_name }}</h3>
-        <p>{{ employees.designation }}</p>
-    </div>
-
-    <ul class="info-list">
-        <li>
-            <span class="label">Email</span>
-            <span class="val">{{ employees.email }}</span>
-        </li>
-        <li>
-            <span class="label">Department</span>
-            <span class="val">{{ employees.department|default:"Not Assigned" }}</span>
-        </li>
-        <li>
-            <span class="label">Manager</span>
-            <span class="val">{{ employees.manager|default:"No Manager" }}</span>
-        </li>
-        <li>
-            <span class="label">Joining Date</span>
-            <span class="val">{{ employees.joining_date|date:"d M, Y" }}</span>
-        </li>
-        <li>
-            <span class="label">Salary</span>
-            <span class="salary">₹{{ employees.salary }}</span>
-        </li>
-    </ul>
-
-    <div class="footer">
-        <a href="javascript:history.back()" class="btn btn-back">← Back</a>
-        <a href="#" class="btn btn-edit">Edit</a>
-    </div>
-</div>
-
 </body>
 </html>
