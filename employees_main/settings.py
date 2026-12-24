@@ -17,6 +17,11 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
+# DEBUG = False
+# ALLOWED_HOSTS = ['*']  # Local testing ke liye, production mein apna domain dalein
+
+
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -45,7 +50,7 @@ ROOT_URLCONF = 'employees_main.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ["templates"],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -114,3 +119,7 @@ STATICFILES_DIRS = ['employees_main/static'] # we're telling django to look into
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+MEDIA_URL = '/media/' # this is for the url prefix: http://127.0.0.1:8000/static/css/style.css
+MEDIA_ROOT = BASE_DIR /'media'

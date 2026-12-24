@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details - {{ employees.first_name }} {{ employees.last_name }}</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #333; }
+        .card { max-width: 500px; margin: 30px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; }
+        .header { background: #0d6efd; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .active { background: #198754; }
+        .inactive { background: #dc3545; }
+        .profile-top { text-align: center; padding: 24px 20px 16px; border-bottom: 1px solid #eee; }
+        .avatar { width: 60px; height: 60px; background: #e7f1ff; color: #0d6efd; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .profile-top h3 { margin: 0 0 4px; font-size: 20px; }
+        .profile-top p { margin: 0; color: #666; font-size: 14px; }
+        .info-list { list-style: none; padding: 0 20px; margin: 0; }
+        .info-list li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+        .info-list li:last-child { border-bottom: none; }
+        .label { color: #666; }
+        .val { font-weight: 500; }
+        .salary { color: #198754; font-weight: 700; }
+        .footer { padding: 14px 20px; background: #fafafa; border-top: 1px solid #eee; display: flex; justify-content: space-between; }
+        .btn { text-decoration: none; padding: 6px 14px; border-radius: 5px; font-size: 14px; }
+        .btn-back { border: 1px solid #ccc; color: #555; }
+        .btn-edit { background: #0d6efd; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h2>Employee Profile</h2>
+        {% if employees.is_active %}
+            <span class="badge active">Active</span>
+        {% else %}
+            <span class="badge inactive">Inactive</span>
+        {% endif %}
+    </div>
+
+    <div class="profile-top">
+        <div class="avatar">{{ employees.first_name|first }}{{ employees.last_name|first }}</div>
+        <h3>{{ employees.first_name }} {{ employees.last_name }}</h3>
+        <p>{{ employees.designation }}</p>
+    </div>
+
+    <ul class="info-list">
+        <li>
+            <span class="label">Email</span>
+            <span class="val">{{ employees.email }}</span>
+        </li>
+        <li>
+            <span class="label">Department</span>
+            <span class="val">{{ employees.department|default:"Not Assigned" }}</span>
+        </li>
+        <li>
+            <span class="label">Manager</span>
+            <span class="val">{{ employees.manager|default:"No Manager" }}</span>
+        </li>
+        <li>
+            <span class="label">Joining Date</span>
+            <span class="val">{{ employees.joining_date|date:"d M, Y" }}</span>
+        </li>
+        <li>
+            <span class="label">Salary</span>
+            <span class="salary">₹{{ employees.salary }}</span>
+        </li>
+    </ul>
+
+    <div class="footer">
+        <a href="javascript:history.back()" class="btn btn-back">← Back</a>
+        <a href="#" class="btn btn-edit">Edit</a>
+    </div>
+</div>
+
+</body>
+</html>

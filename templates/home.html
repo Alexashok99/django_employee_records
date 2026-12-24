@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Django Employee Directory</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 </head>
 <body>
@@ -22,6 +23,7 @@
                 <th>Manager</th>
                 <th>Department</th>
                 <th>Active?</th>
+                <th>Action</th>
             </tr>
         </thead>
 
@@ -36,6 +38,13 @@
                     <td>{{ e.manager }}</td>
                     <td>{{ e.department }}</td>
                     <td>{{ e.is_active }}</td>
+                    <td>
+                        <div>
+                            <a href="{% url 'employee_details' e.id %}"><i class="fa fa-eye"></i></a>
+                            <a href=""><i class="fa fa-cog fa-spin"></i></a>
+                            <a href=""><i class="fa fa-trash"></i></a>
+                        </div>
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>
